@@ -14,6 +14,12 @@ export const handler: SNSHandler = async (event) => {
     const venueType = record.Sns.MessageAttributes["venue_type"]?.Value;
     const eventType = record.Sns.MessageAttributes["event_type"]?.Value;
 
+    if (eventType === "Sport" && venueType === "Theatre") {
+      throw new Error(
+        `Invalid combination: eventType=${eventType}, venueType=${venueType}`
+      );
+    }
+
     const item: DBEventItem = {
       ...body,
       venueType: venueType as DBEventItem["venueType"],
